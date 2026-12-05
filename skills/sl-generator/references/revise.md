@@ -1,22 +1,25 @@
 # Revise a semantic layer
 
-1. **Locate the rule and version used.** Start from the change request, evidence, or user feedback. Read the project's semantic entry point and relevant files or history. For a reported run, use whatever input, output, trace, and expected behavior are available. Follow the trace to the resolved route, source, revision, and rule when those details exist. If the run's version is unknown, make the attribution conditional and proceed with findings the current evidence supports.
-2. **Trace the first material divergence.** Compare expected and actual decisions or outputs with the same inputs and source state where possible. Distinguish definition and scope, source or rule selection, source availability, consumer execution, and presentation. A numerically consistent result can still use the wrong concept or miss a distinction that matters to the user. Ask for the smallest missing piece that could change the diagnosis, such as the resolved mapping, one expected record, or a decision about a conflicting rule.
-3. **Prepare the correction in the canonical artifact.** Apply the supported correction in the narrowest valid scope. Update affected references, derived artifacts, examples, and checks in the candidate. Keep old interpretations and raw traces with the run or existing history. Use a diff and evidence reference for a small change. When the result is a diagnosis or a question, deliver the finding and next discriminating check.
-4. **Replay and check the boundary.** Reproduce the original discrepancy when possible, then check a neighboring input that must preserve its behavior. When withdrawing a rule, verify that the affected inputs use the supported replacement, use the established fallback, or stay unresolved. Check that inputs with valid evidence still follow their rules. Add a targeted regression to existing checks when a reproducible defect is uncovered and coverage is missing. If the source state changed, say how that limits comparison. Follow the shared activation checks and report what the consumer actually uses.
+## Diagnose
 
-## Where the correction belongs
+1. **Find what was used.** Start from the request and any available evidence, input, actual or expected output, trace, or feedback. Consult the project's semantic entry point and history. For a reported run, trace the actual route, source, layer version, and rule. If the version is unknown, make the attribution conditional.
+2. **Find the first material divergence.** Compare expected and actual decisions or outputs with the same inputs and source state where possible. Use the table below to locate the correction. Ask for the smallest missing fact that could change the diagnosis. Continue with findings the evidence supports.
 
-| Finding | Action |
+| Finding | Where to act |
 | --- | --- |
-| Meaning, applicability, or exception is wrong | Fix the canonical rule and its basis. Check dependent cases and the nearest scope boundary. |
-| An active rule lost its basis | Reassess the affected inputs and update which rule can be selected. Retain any scope with valid evidence. |
-| A valid definition resolves to the wrong object | Fix the binding or selection condition when it belongs to the layer. Check the exact match and an ambiguous case. |
-| The consumer had the right input and rule, then executed incorrectly | Identify the failing step and a minimal reproduction. Change consumer code when that work is included in the request. |
-| A source was unavailable or incomplete | Record temporary failures with the run. Capture a persistent limit in the layer when it affects interpretation or selection. |
-| The output was technically correct but missed the user's purpose | Determine whether the layer lacks a concept or decision rule, or whether the consumer needs to change its presentation or follow-up. |
+| Definition, scope, or exception is wrong | Correct the canonical rule and cite the evidence. |
+| An active rule lost its basis | Follow the [withdrawal guidance](../SKILL.md#evidence-and-scope). |
+| A valid definition resolves to the wrong object | Correct the binding or selection condition if the layer owns the choice. Otherwise inspect the loader. |
+| The consumer had the right inputs and rule, then executed incorrectly | Locate the failing step and give a minimal reproduction. |
+| A source was unavailable or incomplete | Record a temporary failure with the run. Document a persistent limit in the layer if it affects interpretation or selection. |
+| A technically correct result misses the user's purpose | Check whether the layer lacks a concept or rule, or the consumer needs a change to presentation or follow-up. |
+
+## Prepare and verify
+
+1. **Prepare a candidate.** Make the smallest supported change to the canonical definition or binding. Update its affected references, derived artifacts, examples, and checks. Keep old interpretations and raw traces in run records or project history. For a small change, a diff and evidence reference suffice. If the diagnosis remains open, report the finding and the next check that could resolve it.
+2. **Replay and check the boundary.** Reproduce the discrepancy where possible and check a neighboring case that should keep working. For a withdrawn rule, check the new outcome on affected inputs and the old outcome where evidence remains valid. Add missing regression coverage for a reproducible defect. State how any source changes limit the comparison. Follow the [shared checks](../SKILL.md#stage-verify-and-activate).
 
 ## Examples
 
-- An expedited request used the default mapping even though a separate mapping was packaged. Check the mapping selected through the ordinary entry point. Diagnose whether the selection rule is wrong or the loader skips a valid rule. On replay, verify the selected mapping and check that a standard request still uses its original route.
-- A multiplier reproduces the approved values for one batch. Use that output as an independent reference for replay of that batch. If approval is later withdrawn for some items, keep the multiplier where it is still supported. Check that the other items follow the established fallback or stay unresolved.
+- An expedited request uses the default map even though its own map is packaged. Check whether the selection rule or loader chose the wrong map. Replay both expedited and standard requests.
+- Use approved batch prices as the reference for replaying a multiplier. If approval is withdrawn for some items, check that those items use the established fallback or stay unresolved while approved items still use the multiplier.
