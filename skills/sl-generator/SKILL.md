@@ -1,35 +1,38 @@
 ---
 name: sl-generator
-description: Build or revise a project's semantic layer from source materials, examples, changed definitions, run traces, or user feedback. Use when asked to codify or update reusable definitions, mappings, or interpretation and transformation rules for a downstream process. Routine tasks that only consume an existing layer follow the project's workflow.
+description: Build or revise a semantic layer from sources, examples, run traces, or feedback. Use to capture reusable definitions, mappings, and rules for interpretation or transformation. For tasks that only consume an existing layer, follow the project's workflow.
 ---
 
 # SL Generator
 
-Produce a usable project artifact that tells a person or process what a concept means, where to find it, and when a rule applies.
+Produce a project artifact that says what concepts mean, where to find them, and when rules apply.
 
-- For a new layer, read [Build](references/build.md). Start with the available materials. A worked task or input/output pair can help select the initial scope.
-- For changes to an existing layer, read [Revise](references/revise.md). Start with the changed evidence or whichever parts of the run are available.
+- For a new layer, read [Build](references/build.md).
+- For changes to an existing layer, read [Revise](references/revise.md).
 
 ## Evidence and scope
 
-For each material claim, capture the definition or behavior, applicability, binding to the real object where needed, and an addressable basis. Include a source version, decision, or exception when it changes how the claim can be used. Express this in the project's representation. Use stable identifiers where consumers or checks refer to rules.
+For each material claim, record what it means or does, when it applies, what it binds to, and evidence you can cite. Include source versions, decisions, or exceptions that affect use. Use stable IDs where consumers or checks refer to rules.
 
-Determine what each source establishes for the specific claim. Documentation can state intended behavior, a catalog can constrain allowed values, code can show the implementation for its revision, a trace can show what happened, and an authorized decision can settle intended meaning. When sources differ, check their objects, conditions, dates, and revisions. Keep two variants when their applicability can be distinguished. For overlapping confirmed rules, use explicit, supported precedence. Preserve both bases and leave the affected choice open if precedence is unresolved. Continue where the conflict has no effect.
+Identify what each source can establish. A specification describes intended behavior, a catalog defines allowed values, code shows the implementation at a revision, and a trace shows a particular run. An authorized decision can settle the intended meaning. When sources disagree, compare their objects, conditions, dates, and versions. Keep distinct variants with clear applicability. If confirmed rules overlap, apply supported precedence or keep both bases and leave the affected choice open. Continue with unaffected work.
 
-Activate confirmed rules within the scope their evidence supports. Keep observations in run records or in reference fields that the consumer excludes from rule selection. Mark hypotheses as assumptions for specific conditional uses. Obtain evidence for the wider scope before promoting a local observation or extending a rule. Keep a single canonical definition and let aliases, routes, examples, and generated forms refer to it.
+Activate rules only within their confirmed scope. Keep observations outside active selection and label hypotheses as assumptions for specific conditional uses. Require evidence before extending a rule. Keep one canonical definition and derive or link aliases, routes, examples, and other forms from it.
 
-If a rule's basis is withdrawn, expires, or is shown to be wrong, reassess the affected scope. Keep the rule active where current evidence still supports it. For the rest, use a supported replacement when available. Otherwise exclude the rule from selection for those inputs. Use an existing, applicable fallback if the project defines one. Leave the choice unresolved when there is no such fallback. Keep the former basis in history and reactivate the rule only when new evidence supports that scope. If access is temporarily lost while the last verified basis remains valid, keep applying that basis within its known scope and record the gap in verification.
+When evidence is withdrawn, expires, or proves wrong, exclude the rule from selection wherever it lacks valid support. For those inputs, prefer a supported replacement, then an applicable project fallback. Leave the choice unresolved if neither applies. Keep the former basis in history. Reactivation requires new evidence for the affected scope. If access is temporarily lost while the prior evidence remains valid, keep using it within its known scope and record what could not be rechecked.
 
 ## Project boundary
 
-Use the artifact, format, and normal entry point of the existing project where available. A code-backed definition, mapping, or rule is a semantic artifact when the project uses it as one. Keep changes to the semantic artifacts and relevant checks. If a defect lies in consumer implementation and that work is outside the request, report its location and a reproducible example. Follow the user's authorization for publication and external changes.
+Use the project's artifact, format, and consumer entry point where available. Semantic artifacts can include definitions or mappings expressed in code. Limit changes to the layer and its checks unless the user authorizes broader work. For a consumer defect outside the request, report its location and a minimal reproduction. Follow the user's authorization for publication and external changes.
 
-## Check and hand off
+## Stage, verify, and activate
 
-Run proportionate technical checks on every created or changed version. Reuse project validators. Check the properties that matter for the artifact, such as parseability, reference resolution, actual bindings, applicability and precedence, and agreement between canonical definitions and derived artifacts. For prose, verify material claims and exceptions against their cited sources. For a deterministic example, compare the affected fields or outputs and use an independently established expectation when available. An expectation generated by the rule or implementation under test supports a consistency check. State what the check establishes.
+1. **Stage the candidate.** Use the project's staging workflow or an isolated copy to keep the candidate away from paths consumers read automatically.
+2. **Verify the candidate.** Check each new or changed version for the affected scenarios and reuse project validators where available. Check syntax, reference resolution, bindings, rule selection, and agreement with derived artifacts as relevant. Check material claims in prose against their sources. For a deterministic example, compare affected outputs with an independent expectation when available. An expectation produced by the implementation under test checks consistency. When you can run the consumer, use its normal entry point with the staged candidate and verify which version or rule loads. Use fixtures or authorized read-only checks.
+3. **Activate after required checks pass.** If the consumer is unavailable, report the entry point and mark its verification pending. Block activation if that check is required for the affected scenarios. If a required check fails, fix the candidate and rerun the affected checks, including the failed one. If any required check still fails or cannot run, keep the prior version active if one exists. Deliver the candidate as an inactive draft or unapplied diff and identify the blocker.
 
-Stage the candidate away from any path a consumer reads automatically. Use the project's staging workflow or an isolated copy. The candidate can become active after the technical checks required for the affected use pass. When a consumer is available, exercise its normal entry point against the staged candidate and verify the revision or rule it resolves. Use local fixtures or a read-only check within the task's authorization. If the consumer is unavailable, give the intended connection point and mark its verification pending even when local checks passed.
+- If a required check fails after activation, reverse only your activation changes. If you cannot safely reverse them, report what is active and which use is blocked.
+- If the active version still serves a rule with invalidated evidence, stage and verify a narrow deactivation where the project supports it. If you cannot deactivate the rule safely, mark the affected inputs unresolved and report what the active version still returns.
 
-If a required check fails, fix the candidate and rerun the failed and affected checks. If a required check still fails or cannot run, keep the candidate out of the active path and hand off a draft or unapplied diff with the blocking check. Keep the prior version active if there is one. If a required check fails after switching versions, reverse only the activation changes you made. If you cannot reverse safely, report what is active and which use remains blocked. If the prior version still serves a rule whose basis was invalidated, isolate and verify a narrow deactivation before applying it, where the project supports this. Otherwise flag the affected inputs as unresolved and say what behavior the active consumer still serves.
+## Handoff
 
-Return the artifact location, how to use it, scope, open decisions, and activation status. Identify the version with a commit, file or rule reference, or a fingerprint when needed. List checks that passed, failed, or were unavailable. Give a real task the user can use to assess meaning and usefulness. Tie user confirmation to the version and scenarios tested. A user can return any available input, actual or expected output, trace, and feedback to start the next revision.
+Report the artifact location, how to use it, its scope, open decisions, activation status, and checks that passed, failed, or were unavailable. Identify the version by commit, file, rule reference, or fingerprint as appropriate. Give the user a real task to assess meaning and usefulness. Tie any confirmation they provide to the version and scenarios they tested.
