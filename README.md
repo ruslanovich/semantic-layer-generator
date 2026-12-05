@@ -1,15 +1,15 @@
-# sl-generator
+# SL Generator
 
-`semantic-layer` builds a project’s semantic layer from available materials and updates it from new evidence, run traces, expected outputs, and user feedback. It works with the project’s existing formats, including code that defines semantic rules. The skill checks the artifact technically. The user assesses its meaning and usefulness on real tasks.
+SL Generator builds a project's semantic layer from available materials and updates it from new evidence, run traces, expected outputs, and user feedback. It works with the project's existing formats, including code that defines semantic rules. The skill runs technical checks on the artifact. The user assesses its meaning and usefulness on real tasks.
 
 ## Install
 
-Clone this repository and copy the whole [`skills/semantic-layer`](skills/semantic-layer) directory into the chosen skills directory. Start a new session in the target project.
+Clone this repository and copy the whole [`skills/sl-generator`](skills/sl-generator) directory into the chosen skills directory. Start a new session in the target project.
 
 | Agent | One project | All local projects | Invoke |
 | --- | --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | `~/.agents/skills/` | `$semantic-layer` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/semantic-layer` |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | `~/.agents/skills/` | `$sl-generator` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/sl-generator` |
 
 Both agents use the same package. Paths in the project column are relative to the target project's root.
 
