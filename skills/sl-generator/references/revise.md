@@ -7,9 +7,9 @@
 
 | Finding | Where to act |
 | --- | --- |
-| Definition, scope, or exception is wrong | Correct the canonical rule and cite the evidence. |
+| Definition, scope, or exception is wrong | Correct the canonical rule and cite the evidence. Check dependent cases and the nearest scope boundary. |
 | An active rule lost its basis | Follow the [withdrawal guidance](../SKILL.md#evidence-and-scope). |
-| A valid definition resolves to the wrong object | Correct the binding or selection condition if the layer owns the choice. Otherwise inspect the loader. |
+| A valid definition resolves to the wrong object | Correct the binding or selection condition if the layer owns the choice. Otherwise inspect the loader. Check an exact match and an ambiguous case. |
 | The consumer had the right inputs and rule, then executed incorrectly | Locate the failing step and give a minimal reproduction. |
 | A source was unavailable or incomplete | Record a temporary failure with the run. Document a persistent limit in the layer if it affects interpretation or selection. |
 | A technically correct result misses the user's purpose | Check whether the layer lacks a concept or rule, or the consumer needs a change to presentation or follow-up. |
