@@ -1,9 +1,9 @@
 ---
-name: sl-generator
+name: semantic-layer-generator
 description: Build or revise a semantic layer from sources, examples, run traces, or feedback. Use to capture reusable definitions, mappings, and rules for interpretation or transformation. For tasks that only consume an existing layer, follow the project's workflow.
 ---
 
-# SL Generator
+# Semantic Layer Generator
 
 Produce a project artifact that says what concepts mean, where to find them, and when rules apply.
 
